@@ -1,10 +1,14 @@
 import os
 import socket
 import struct
+import sys
 
 SERVER_HOST = "127.0.0.1"
 SERVER_PORT = 5001
-file_path = input("Enter the full path of the file to send: ").strip().strip('"')
+if len(sys.argv) > 1:
+    file_path = sys.argv[1].strip().strip('"')
+else:
+    file_path = os.path.abspath(__file__)
 if not os.path.isfile(file_path):
     print("File not found.")
     raise SystemExit
